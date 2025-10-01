@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Rain Scene</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Animated Rain Scene</h1>
+            <p class="instructions">Press <span class="key">SPACEBAR</span> to speed up the rain!</p>
+        </header>
+        
+        <div class="scene-container">
+            <!-- Inline SVG (was nr.svg) -->
+            <svg id="rainScene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+              <defs>
+                <style>
+                  .st0 { fill:#a4d1ec; stroke:#75b8d3; stroke-miterlimit:10; }
+                  /* Animation injected here so it always works */
+                  #raindrops path { animation: rainFall 3s linear infinite; transform-origin:center; }
+                  #raindrops path:nth-child(1){animation-delay:0s}
+                  #raindrops path:nth-child(2){animation-delay:.3s}
+                  #raindrops path:nth-child(3){animation-delay:.6s}
+                  #raindrops path:nth-child(4){animation-delay:.9s}
+                  #raindrops path:nth-child(5){animation-delay:1.2s}
+                  #raindrops path:nth-child(6){animation-delay:1.5s}
+                  #raindrops path:nth-child(7){animation-delay:1.8s}
+                  #raindrops path:nth-child(8){animation-delay:2.1s}
+                  .fast-rain #raindrops path { animation-duration:1s; }
+                  @keyframes rainFall { 0%{transform:translateY(-50px);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(600px);opacity:0} }
+                </style>
+              </defs>
+              <g id="background">
+                <image width="800" height="800" transform="scale(.8)" href="mynature.png"/>
+                <path class="st0" d="M551.3,201.8c-.7,1.6-1.3,3.2-1.4,4.9,0,.6,0,1.3.3,1.9.2.5.6.8,1,1.2,2.3,2,5.6,3,8.5,2.1s5.1-4.1,4.4-7.1c-.4-1.6-1.5-3-2.5-4.3-1.1-1.5-2-3.2-2.8-4.9s-.9-3.9-1.8-5.3c-1.3.3-2.3,4-2.9,5.3-1,2.1-1.9,4.2-2.8,6.3Z"/>
+              </g>
+              <g id="raindrops">
+                <path class="st0 raindrop" d="M90.7,231.4c-.7,1.6-1.3,3.2-1.4,4.9,0,.6,0,1.3.3,1.9.2.5.6.8,1,1.2,2.3,2,5.6,3,8.5,2.1s5.1-4.1,4.4-7.1c-.4-1.6-1.5-3-2.5-4.3-1.1-1.5-2-3.2-2.8-4.9s-.9-3.9-1.8-5.3c-1.3.3-2.3,4-2.9,5.3-1,2.1-1.9,4.2-2.8,6.3Z"/>
+                <path class="st0 raindrop" d="M402.9,209.4c-.7,1.6-1.3,3.2-1.4,4.9,0,.6,0,1.3.3,1.9.2.5.6.8,1,1.2,2.3,2,5.6,3,8.5,2.1s5.1-4.1,4.4-7.1c-.4-1.6-1.5-3-2.5-4.3-1.1-1.5-2-3.2-2.8-4.9s-.9-3.9-1.8-5.3c-1.3.3-2.3,4-2.9,5.3-1,2.1-1.9,4.2-2.8,6.3Z"/>
+                <path class="st0 raindrop" d="M234.5,209.4c-.7,1.6-1.3,3.2-1.4,4.9,0,.6,0,1.3.3,1.9.2.5.6.8,1,1.2,2.3,2,5.6,3,8.5,2.1s5.1-4.1,4.4-7.1c-.4-1.6-1.5-3-2.5-4.3-1.1-1.5-2-3.2-2.8-4.9s-.9-3.9-1.8-5.3c-1.3.3-2.3,4-2.9,5.3-1,2.1-1.9,4.2-2.8,6.3Z"/>
+                <path class="st0 raindrop" d="M33.3,198.8c-.7,1.6-1.3,3.2-1.4,4.9,0,.6,0,1.3.3,1.9.2.5.6.8,1,1.2,2.3,2,5.6,3,8.5,2.1s5.1-4.1,4.4-7.1c-.4-1.6-1.5-3-2.5-4.3-1.1-1.5-2-3.2-2.8-4.9s-.9-3.9-1.8-5.3c-1.3.3-2.3,4-2.9,5.3-1,2.1-1.9,4.2-2.8,6.3Z"/>
+                <path class="st0 raindrop" d="M478.4,236.8c-.7,1.6-1.3,3.2-1.4,4.9,0,.6,0,1.3.3,1.9.2.5.6.8,1,1.2,2.3,2,5.6,3,8.5,2.1s5.1-4.1,4.4-7.1c-.4-1.6-1.5-3-2.5-4.3-1.1-1.5-2-3.2-2.8-4.9s-.9-3.9-1.8-5.3c-1.3.3-2.3,4-2.9,5.3-1,2.1-1.9,4.2-2.8,6.3Z"/>
+                <path class="st0 raindrop" d="M158.3,201.8c-.7,1.6-1.3,3.2-1.4,4.9,0,.6,0,1.3.3,1.9.2.5.6.8,1,1.2,2.3,2,5.6,3,8.5,2.1s5.1-4.1,4.4-7.1c-.4-1.6-1.5-3-2.5-4.3-1.1-1.5-2-3.2-2.8-4.9s-.9-3.9-1.8-5.3c-1.3.3-2.3,4-2.9,5.3-1,2.1-1.9,4.2-2.8,6.3Z"/>
+                <path class="st0 raindrop" d="M332.1,242.5c-.7,1.6-1.3,3.2-1.4,4.9,0,.6,0,1.3.3,1.9.2.5.6.8,1,1.2,2.3,2,5.6,3,8.5,2.1s5.1-4.1,4.4-7.1c-.4-1.6-1.5-3-2.5-4.3-1.1-1.5-2-3.2-2.8-4.9s-.9-3.9-1.8-5.3c-1.3.3-2.3,4-2.9,5.3-1,2.1-1.9,4.2-2.8,6.3Z"/>
+              </g>
+            </svg>
+        </div>
+        
+        <div class="controls">
+            <div class="speed-indicator">
+                <span id="speedText">Normal Speed</span>
+                <div class="speed-bar">
+                    <div id="speedLevel" class="speed-level"></div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Created for Web Design Assignment | Press and hold spacebar for fast rain!</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
